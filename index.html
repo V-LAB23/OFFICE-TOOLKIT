@@ -18,10 +18,10 @@ button:hover{color:var(--gold)}
 svg{width:1.4em;height:1.4em;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.8;vertical-align:middle}
 #art,.scene,.fog,.scene img,video,main:after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #art{z-index:-3;transition:transform .65s ease-out}
-.fog{background:center/cover;filter:blur(32px) brightness(.5);transform:scale(1.16)}
-.scene img,video{object-fit:cover;width:105%;left:-6%;top:-10%;mask-image:linear-gradient(black 72%,transparent 100%)}
-video{opacity:0;transition:opacity .38s}
-main:after{content:'';z-index:-1;background:linear-gradient(0deg,#06080cf7,transparent 30%,transparent 75%,#05080ec7),linear-gradient(90deg,#06090ffa 0%,#06090fe6 16%,#06090f90 29%,transparent 40%,transparent 56%,#06090fa6 71%,#06090ff7 95%)}
+.scene{opacity:0}
+.scene img,video{object-fit:cover;width:110%;left:-12%;top:-10%;mask-image:linear-gradient(black 87%,transparent)}
+video{opacity:0;transition:opacity .34s}
+main:after{content:'';z-index:-1;background:linear-gradient(0deg,#06080cf7,#06080ce6 10%,transparent 34%,transparent 75%,#05080ec7),linear-gradient(90deg,#06090ffa 0%,#06090fe6 16%,#06090f90 29%,transparent 37%,transparent 51%,#06090fd9 67%,#06090ff7 95%)}
 header,footer{position:absolute;left:var(--side);right:var(--side);display:flex;align-items:center;justify-content:space-between}
 header{top:5%;font:clamp(19px,1.7vw,32px) Display;letter-spacing:.055em}
 .brand,.controls,nav,.line,.row,#open,.hint{display:flex;align-items:center}
@@ -39,15 +39,18 @@ p{font-size:clamp(14px,1.16vw,23px);line-height:1.55;color:#dfdfe1;margin:1.1em 
 #open{width:fit-content;background:var(--gold);color:var(--ink);gap:2.1em;font:clamp(18px,1.45vw,28px) Label;letter-spacing:.06em;padding:.75em 1.35em;clip-path:polygon(6% 0,100% 0,94% 100%,0 100%);transition:.22s}
 #open:hover{background:#fff3dd;transform:translateX(5px)}
 #open svg{width:1.1em;stroke-width:2.5}
-aside{position:absolute;right:var(--side);width:25vw;top:49%;transform:translateY(-50%)}
-.row{margin:0 0 18px 4%}.row:after{flex:1;height:1px;background:linear-gradient(90deg,#ffd38a99,transparent)}
-#cards{display:flex;gap:1vw}
-.card{width:12vw;transition:transform .3s;text-align:center;font:clamp(21px,2.05vw,44px) Display;letter-spacing:.04em}
-.card:hover{transform:translateY(-8px)}
-.frame{display:block;position:relative;height:min(23vw,41vh);background:#ffe5bc66;clip-path:polygon(11% 4%,100% 0,89% 96%,0 100%);margin-bottom:8px}
-.frame:before{content:'';position:absolute;inset:1.5px;clip-path:inherit;background:var(--bg) center /auto 100% no-repeat;transition:transform .45s}
-.card:hover .frame{background:var(--gold)}
-.card:hover .frame:before{transform:scale(1.06)}
+aside{position:absolute;right:1%;width:35%;top:49%;transform:translateY(-50%);text-align:center;user-select:none}
+.row{justify-content:center;gap:10px;margin-bottom:3vh}
+.row:before,.row:after{content:"";height:1px;width:14%;background:linear-gradient(90deg,transparent,#ffd38ab0);flex:none}
+.row:after{transform:rotate(180deg)}
+#cards{height:min(24vw,43vh);position:relative;transition:transform .45s ease-out;perspective:900px;touch-action:pan-y;cursor:grab}
+.card{position:absolute;left:32%;width:36%;height:100%;top:0;will-change:transform,opacity;transform-origin:center;opacity:0}
+.frame{position:absolute;inset:0;background:#9b968d;clip-path:polygon(9% 0,100% 0,100% 94%,91% 100%,0 100%,0 6%)}
+.frame:before{content:'';position:absolute;inset:2px;clip-path:inherit;background:linear-gradient(#06080c22,transparent 52%,#06080c22 68%,#06080cf7 98%),var(--bg) 50% 63% /cover}
+.frame b{position:absolute;bottom:5%;width:100%;left:0;font:clamp(20px,2.3vw,46px) Display;letter-spacing:.05em}
+.frame:after{content:'';position:absolute;top:0;left:35%;width:30%;height:4px;background:inherit}
+.card[aria-current=true] .frame,.card:hover .frame,.card:focus-visible .frame{background:var(--gold);color:var(--gold)}
+.card:focus-visible{outline-offset:1px}
 footer{bottom:5%}
 .hint{font-size:clamp(10px,.78vw,15px);color:#eee3ce;letter-spacing:.11em;gap:9px}
 .hint svg{font-size:17px;color:var(--gold)}
@@ -61,18 +64,19 @@ nav [aria-current=true]{background:var(--gold);color:var(--ink);border-color:var
 @media(max-aspect-ratio:6/5),(max-width:740px) and (orientation:portrait){
 main{min-height:610px;--side:6vw}
 header{top:3%}.controls button{width:36px;height:36px}.controls{font-size:14px;gap:6px}
-.scene img,video{width:108%;height:65%;left:-4%;top:-5%}
-main:after{background:linear-gradient(#06090ff5,#06090f77 10%,transparent 19%,transparent 39%,#06090ff5 57%,#06090f 95%)}
-#info{top:51%;transform:none;width:88%;text-align:center}
-.line{justify-content:center}.line:before,.line:after{content:'';width:24px;height:1px;background:currentColor}
-h1{font-size:min(17vw,9vh)}h2{font-size:min(5.4vw,2.9vh)}
-p{font-size:clamp(13px,1.8vh,18px);margin:1.1vh auto 1.8vh;line-height:1.35}
-#open{margin:auto;font-size:clamp(16px,2vh,22px);padding:.55em 1.45em}
-aside,.hint,#count{display:none}footer{justify-content:center;bottom:3.5%}
+.scene img,video{width:108%;height:53%;left:-4%;top:-5%}
+main:after{background:linear-gradient(#06090ff5,#06090f77 10%,transparent 19%,transparent 30%,#06090ff5 46%,#06090f 95%)}
+#info{top:39%;transform:none;width:96%;left:2%;text-align:center}
+.line,p,.row,.hint,#count{display:none}
+h1{font-size:min(15vw,7.6vh)}h2{font-size:min(5vw,2.6vh)}
+#open{margin:1.6vh auto 0;font-size:clamp(15px,2vh,22px);padding:.48em 1.45em}
+aside{display:block;right:50%;width:min(88%,45vh);top:74%;transform:translate(50%,-50%)}
+#cards{height:20vh}.frame b{font-size:2.25vh}.frame:before{background-size:cover,auto 110%;background-position:center,50% 90%}
+footer{justify-content:center;bottom:3.5%}
 nav button{width:min(10.7vw,5.6vh)}nav{gap:2vw}
 }
 @media(orientation:landscape) and (max-height:590px){
-main{min-height:340px}header{top:3%}footer{bottom:3%}p{font-size:12px;margin:.6em 0 1em}h2{font-size:17px}h1{font-size:15vh}#open{font-size:15px;padding:.4em 1.3em}nav button,.controls button{width:32px;height:32px;font-size:13px}.hint{font-size:9px}.row{font-size:9px}.card{font-size:18px}
+main{min-height:340px}header{top:3%}footer{bottom:3%}p{font-size:12px;margin:.6em 0 1em}h2{font-size:17px}h1{font-size:15vh}#open{font-size:15px;padding:.4em 1.3em}nav button,.controls button{width:32px;height:32px;font-size:13px}.hint{font-size:9px}.row{font-size:9px}.frame b{font-size:16px}.card{font-size:18px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -82,7 +86,7 @@ main{min-height:340px}header{top:3%}footer{bottom:3%}p{font-size:12px;margin:.6e
 <div class="controls"><button id="motion"></button><button id="full" aria-label="Layar penuh" title="Layar penuh"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button></div></header>
 <section id="info" aria-live="polite"><div class="line" id="number"></div><h1></h1><h2></h2><p></p>
 <a id="open">BUKA APLIKASI <svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></section>
-<aside><div class="row">BERIKUTNYA</div><div id="cards"></div></aside>
+<aside><div class="row">PILIH APLIKASI</div><div id="cards"></div></aside>
 <footer><div class="hint"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 7v4"/></svg>GULIR UNTUK PILIH</div><nav aria-label="Pilih aplikasi"></nav><div id="count"></div></footer>
 </main>
 <script>
@@ -110,65 +114,103 @@ function run(){
  motion.title=paused?'Putar video':'Jeda video';motion.setAttribute('aria-label',motion.title)
  motion.innerHTML=icon(paused?'M8 5L19 12L8 19Z':'M9 6V18M15 6V18')
  const v=active
- if(paused||document.hidden){v.pause();return}
- if(!v.src)v.src=apps[i][0].toLowerCase()+'.mp4'
+ if(paused||document.hidden||moving){v.pause();return}
+ const src=apps[i][0].toLowerCase()+'.mp4'
+ if(v.getAttribute('src')!==src){
+  v.style.opacity=0
+  v.src=src
+ }
  v.play().catch(e=>{if(active===v&&e.name!=='AbortError'){paused=true;run()}})
 }
 motion.onclick=()=>{paused=!paused;run()}
 document.addEventListener('visibilitychange',run)
 full.hidden=!document.fullscreenEnabled
 full.onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
-function slide(el,d,duration,out=false){
- if(!d||reduced.matches)return
- const a={transform:'translateX('+d+'%)',opacity:0},b={transform:'translateX(0)',opacity:1}
- return el.animate(out?[b,a]:[a,b],{duration,easing:'cubic-bezier(.2,.7,.15,1)'})
+// All cards keep their identity. One continuous position drives the wheel and backdrop.
+const wrap=x=>x-5*Math.floor((x+2.5)/5)
+let pos=i,target=i,velocity=0,moving=false,stamp=0,shown=-1,timer
+const scenes=[],items=[]
+apps.forEach(([name],k)=>{
+ const img=name.toLowerCase()+'.webp'
+ const scene=document.createElement('div')
+ scene.className='scene'
+ scene.innerHTML='<img src="'+img+'" alt="" draggable="false">'
+ art.append(scene);scenes.push(scene)
+ const b=document.createElement('button')
+ b.className='card'
+ b.innerHTML='<span class="frame" style="--bg:url('+img+')"><b>'+name+'</b></span>'
+ b.onclick=()=>{if(k!==i)move(wrap(k-i))}
+ cards.append(b);items.push(b)
+})
+active=document.createElement('video')
+active.muted=true;active.loop=true;active.playsInline=true
+art.append(active)
+active.onplaying=()=>{if(!moving&&!paused){active.style.transitionDuration='.34s';active.style.opacity=1}}
+active.ontimeupdate=()=>{if(!active.paused&&!moving)active.style.opacity=active.duration-active.currentTime<.6?0:1}
+function select(k){
+ shown=k
+ const [name,title,desc]=apps[k]
+ $('#number').textContent='APLIKASI 0'+(k+1)
+ $('h1').textContent=name;$('h2').textContent=title;$('p').textContent=desc
+ $('#count').innerHTML='0'+(k+1)+' <span>/ 05</span>'
+ dots.forEach((b,n)=>{
+ b.setAttribute('aria-current',n===k);items[n].setAttribute('aria-current',n===k)
+ })
+}
+function draw(){
+ const k=(Math.round(pos)%5+5)%5
+ if(k!==shown)select(k)
+ for(let n=0;n<5;n++){
+  const d=wrap(n-pos),a=Math.abs(d),b=items[n],s=scenes[n]
+  const focus=Math.exp(-1.65*a*a),x=87*d-6*d*a
+  b.style.transform='translate3d('+x+'%,'+(6*(1-focus))+'%,0) rotateY('+(-d*21)+'deg) rotate('+(d*5)+'deg) scale('+(0.59+0.41*focus)+')'
+  b.style.zIndex=100-Math.round(a*35)
+  b.style.opacity=Math.max(0,1-.35*a-.68*Math.max(0,a-1))
+  b.style.pointerEvents=a<1.46?'auto':'none'
+  b.tabIndex=a<1.46?0:-1
+  s.style.opacity=Math.max(0,1-a*a)
+  if(a<1)s.style.transform='translate3d('+(d*30)+'%,0,0) scale('+(1+.1*a)+')'
+ }
+ const delta=wrap(k-pos)
+ for(const [idx,el] of [...$('#info').children].slice(0,4).entries()){
+  el.style.transform='translate3d('+(delta*[16,48,34,25][idx])+'%,0,0)'
+  el.style.opacity=1-3.95*delta*delta
+ }
+}
+function tick(now){
+ const dt=Math.min(.05,(now-stamp)/1000)
+ stamp=now
+ // Analytic damped spring with a small overshoot, independent of frame rate.
+ const y=pos-target,decay=Math.exp(-9.6*dt),c=Math.cos(7*dt),s=Math.sin(7*dt)
+ pos=target+decay*(y*c+(velocity+9.6*y)*s/7)
+ velocity=decay*(velocity*c-(9.6*velocity+141.16*y)*s/7)
+ if(reduced.matches||(Math.abs(pos-target)<.002&&Math.abs(velocity)<.065)){
+  pos=target;velocity=0;moving=false;draw()
+  timer=setTimeout(run,65)
+ }else{draw();requestAnimationFrame(tick)}
 }
 function move(step){
- if(!step&&active)return
- i=(i+step+5)%5
- const [name,title,desc,url]=apps[i],base=name.toLowerCase(),dir=Math.sign(step)
- try{history.replaceState(null,'','#'+name)}catch{}
- const old=art.lastElementChild
- if(old){
- active.pause()
- const exit=slide(old,-dir*13,480,true)
- if(exit)exit.onfinish=()=>old.remove();else old.remove()
- }
- const scene=document.createElement('div');scene.className='scene'
- scene.innerHTML='<div class="fog" style="background-image:url('+base+'.webp)"></div><img src="'+base+'.webp" alt=""><video muted loop playsinline></video>'
- art.append(scene)
- slide(scene,dir*16,630);slide(scene.firstChild,-dir*10,720)
- const v=active=scene.lastElementChild
- v.muted=true
- v.onplaying=()=>v.style.opacity=1
- v.ontimeupdate=()=>{if(!v.paused)v.style.opacity=v.duration-v.currentTime<.62?0:1}
- run()
- $('#number').textContent='APLIKASI 0'+(i+1)
- $('h1').textContent=name;$('h2').textContent=title;$('p').textContent=desc
- $('#open').href='https://v-lab23.github.io/'+url+'/'
- $('#count').innerHTML='0'+(i+1)+' <span>/ 05</span>'
- dots.forEach((b,k)=>b.setAttribute('aria-current',k===i))
- cards.replaceChildren()
- for(const n of [1,2]){
- const next=apps[(i+n)%5][0],card=document.createElement('button')
- card.className='card';card.innerHTML='<span class="frame" style="--bg:url('+next.toLowerCase()+'.webp)"></span>'+next
- card.onclick=()=>move(n);cards.append(card)
- slide(card,dir*95,460+n*85)
- }
- slide($('h1'),dir*20,420);slide($('h2'),dir*15,490);slide($('p'),dir*13,550)
+ if(!step)return
+ clearTimeout(timer)
+ target+=step;i=(target%5+5)%5
+ $('#open').href='https://v-lab23.github.io/'+apps[i][3]+'/'
+ try{history.replaceState(null,'','#'+apps[i][0])}catch{}
+ if(moving)return
+ active.pause();active.style.transitionDuration='.13s';active.style.opacity=0
+ moving=true;stamp=performance.now();requestAnimationFrame(tick)
 }
-move(0)
+$('#open').href='https://v-lab23.github.io/'+apps[i][3]+'/'
+draw();run()
 let last=-500,acc=0,prev=0,start
 window.addEventListener('wheel',e=>{
- if(e.ctrlKey||e.metaKey)return
- if(document.documentElement.scrollHeight>innerHeight+1)return
+ if(e.ctrlKey||e.metaKey||document.documentElement.scrollHeight>innerHeight+1)return
  e.preventDefault()
  let t=performance.now(),delta=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY
  if(t-prev>140||delta*acc<0)acc=0
  prev=t
- if(t-last<470)return
+ if(t-last<240)return
  acc+=delta*(e.deltaMode?40:1)
- if(Math.abs(acc)>=32){move(Math.sign(acc));acc=0;last=t}
+ if(Math.abs(acc)>=40){move(Math.sign(acc));acc=0;last=t}
 },{passive:false})
 window.onkeydown=e=>{
  if(e.altKey||e.ctrlKey||e.metaKey)return
@@ -179,11 +221,21 @@ window.ontouchstart=e=>start=e.touches.length===1?e.touches[0]:null
 window.ontouchend=e=>{
  if(!start)return
  let end=e.changedTouches[0],dx=start.clientX-end.clientX
- if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(start.clientY-end.clientY))move(Math.sign(dx))
+ if(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(start.clientY-end.clientY))move(Math.sign(dx))
  start=null
 }
+let drag
+cards.onpointerdown=e=>{if(e.pointerType==='mouse')drag=e.clientX}
+window.onpointerup=e=>{
+ if(drag==null)return
+ const dx=drag-e.clientX;drag=null
+ if(Math.abs(dx)>28){move(Math.sign(dx));const stop=e=>e.stopPropagation();cards.addEventListener('click',stop,true);setTimeout(()=>cards.removeEventListener('click',stop,true),100)}
+}
 window.onpointermove=e=>{
- if(e.pointerType==='mouse'&&!reduced.matches&&!paused)art.style.transform='translate('+((e.clientX/innerWidth-.5)*20)+'px,'+((e.clientY/innerHeight-.5)*12)+'px)'
+ if(e.pointerType!=='mouse'||reduced.matches||paused)return
+ const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5
+ art.style.transform='translate3d('+(-x*54)+'px,'+(-y*36)+'px,0)'
+ cards.style.transform='translate3d('+(x*26)+'px,'+(y*18)+'px,0)'
 }
 </script>
 </html>
